@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceconfirm"
+version = "0.1.0"
+description = "Confirm spoken North American phone numbers through independent repeats."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["telephone", "conversation", "spoken-digits", "NANP", "validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/hamzazeya/voiceconfirm"
+Issues = "https://github.com/hamzazeya/voiceconfirm/issues"
+
+[tool.setuptools]
+packages = ["voiceconfirm"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+voiceconfirm = ["py.typed"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 92
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "examples"]
